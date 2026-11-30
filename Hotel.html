@@ -255,15 +255,20 @@
       justify-content: center;
       box-shadow: 0 2px 6px rgba(176, 90, 32, 0.2);
     }
-    .room-number {
+    .roster-cell .room-number {
       position: absolute;
       top: 8px;
       left: 10px;
+    }
+    .room-number {
       font-family: Arial, sans-serif;
       font-style: italic;
-      font-size: 16px;
+      font-size: 20px;
       line-height: 1;
       color: #ffe600;
+    }
+    .room-number-example {
+      margin: 0 0 14px 17px;
     }
     .roster-cell.empty-cell {
       background: transparent;
@@ -320,34 +325,35 @@
     <hr class="section-divider">
 
     <p class="roster-title">房間名單｜2晚</p>
+    <p class="room-number room-number-example">第1晚房號 / 第2晚房號</p>
     <div class="roster-grid" style="margin-bottom: 28px;">
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>陳瑩書<br>盧碧珠<br>陳品辰</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>王法睿</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>袁淑瑩<br>江秋汶</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>李姿蘭<br>眷屬*1</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>吳姿儀</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>于耀琪<br>劉志城</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>劉逢志<br>鍾思如</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>郭天立<br>施元中</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>簡雅惠<br>余岳隆</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>姜玫君<br>郭正賢</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>郭昱志<br>邱姿云</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>陳春希 教授</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>邱俊榮 教授</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>許順智</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>鄒德芳<br>張忠敏</div>
-      <div class="roster-cell" data-nights="2"><span class="room-number">TBD</span>陳秀雄<br>章建蓉</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">322 (不換房)</span>陳瑩書<br>盧碧珠<br>陳品辰</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">701 / 818</span>姜玫君<br>郭正賢</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">702 / 520</span>郭昱志<br>邱姿云</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">705 / 320</span>簡雅惠<br>余岳隆</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">707 / 321</span>郭天立<br>施元中</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">709 / 910</span>袁淑瑩<br>江秋汶</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">710 / 909</span>王法睿</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">711 / 911</span>李姿蘭<br>眷屬*1</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">712 / 912</span>吳姿儀</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">725 / 521</span>于耀琪<br>劉志城</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">726 / 915</span>劉逢志<br>鍾思如</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">801 (不換房)</span>鄒德芳<br>張忠敏</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">802 / 917</span>陳秀雄<br>章建蓉</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">807 / 916</span>許順智</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">816 (不換房)</span>陳春希 教授</div>
+      <div class="roster-cell" data-nights="2"><span class="room-number">817 (不換房)</span>邱俊榮 教授</div>
     </div>
 
     <p class="roster-title">房間名單｜1晚</p>
     <div class="roster-grid">
-      <div class="roster-cell" data-nights="1"><span class="room-number">TBD</span>廖聰志<br>趙碧珠</div>
-      <div class="roster-cell" data-nights="1"><span class="room-number">TBD</span>連敏傑<br>胡雅婷</div>
-      <div class="roster-cell" data-nights="1"><span class="room-number">TBD</span>黃姿瑛<br>蔡佩娟</div>
-      <div class="roster-cell" data-nights="1"><span class="room-number">TBD</span>陳秋燕<br>李佳卉<br>邱宜姿</div>
-      <div class="roster-cell" data-nights="1"><span class="room-number">TBD</span>彭淑美<br>黃子恩</div>
-      <div class="roster-cell" data-nights="1"><span class="room-number">TBD</span>侯志孟</div>
-      <div class="roster-cell" data-nights="1"><span class="room-number">TBD</span>鍾曜宇<br>眷屬*3</div>
+      <div class="roster-cell" data-nights="1"><span class="room-number">318</span>陳秋燕<br>李佳卉<br>邱宜姿</div>
+      <div class="roster-cell" data-nights="1"><span class="room-number">715</span>彭淑美<br>黃子恩</div>
+      <div class="roster-cell" data-nights="1"><span class="room-number">716</span>侯志孟</div>
+      <div class="roster-cell" data-nights="1"><span class="room-number">717</span>廖聰志<br>趙碧珠</div>
+      <div class="roster-cell" data-nights="1"><span class="room-number">718</span>黃姿瑛<br>蔡佩娟</div>
+      <div class="roster-cell" data-nights="1"><span class="room-number">803</span>鍾曜宇<br>眷屬*3</div>
+      <div class="roster-cell" data-nights="1"><span class="room-number">805</span>連敏傑<br>胡雅婷</div>
     </div>
 
   </div>
