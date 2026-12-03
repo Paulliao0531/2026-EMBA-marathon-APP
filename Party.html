@@ -245,7 +245,8 @@
       .tips-card { position: relative; isolation: isolate; overflow: hidden; padding: 26px 24px; border: 1px solid rgba(255, 224, 195, .38); border-radius: 24px; background: linear-gradient(135deg, rgba(255, 196, 138, .18) 0%, rgba(172, 77, 22, .22) 45%, rgba(218, 116, 40, .16) 100%); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); color: #fff; box-shadow: 0 16px 40px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(255, 211, 169, .1); }
     .tips-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(145deg, rgba(255, 255, 255, .12), transparent 35%, transparent 75%, rgba(255, 218, 180, .06)); pointer-events: none; }
     .tips-card::after { content: ''; position: absolute; top: 0; left: 12%; right: 12%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .65), transparent); pointer-events: none; }
-    .tips { position: relative; z-index: 1; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .65); list-style-type: disc; margin: 0; padding-left: 1.2em; font-size: 21px; line-height: 1.8; }
+    .tips, .seating-map h2, .seating-note { font-size: 21px; line-height: 1.8; }
+    .tips { position: relative; z-index: 1; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .65); list-style-type: disc; margin: 0; padding-left: 1.2em; }
     .tips li { padding-left: .2em; margin-bottom: 18px; overflow-wrap: anywhere; }
     .tips li:last-child { margin-bottom: 0; }
     .tips li::marker { color: #fff; }
@@ -263,7 +264,7 @@
     .tips li { position: relative; padding-left: 2em; }
     .tips li::before { content: "🍺"; position: absolute; left: 0; top: 0; font-size: 1.2em; line-height: 1.5; }
     a:focus-visible { outline: 3px solid #ffca28; outline-offset: 4px; }
-    @media (max-width: 380px) { .tips { font-size: 20px; } .card-body { padding: 8px 8px 20px; } }
+    @media (max-width: 380px) { .tips, .seating-map h2, .seating-note { font-size: 20px; } .card-body { padding: 8px 8px 20px; } }
     .location-icon { display: inline-block; width: 1.3em; height: 1.3em; margin-right: .3em; vertical-align: -.3em; object-fit: contain; flex-shrink: 0; }
     /* Inline preview appears immediately; the full image replaces it after decoding. */
     .progressive-image { background-position: center; background-repeat: no-repeat; background-size: contain; }
@@ -283,6 +284,20 @@
       .participants-section { padding: 20px 10px; }
       .participants-list { gap: 8px; }
       .participants-list li { padding: 10px 8px; font-size: 16px; gap: 6px; }
+    }
+    .seating-map {
+      margin: 24px 0 0;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .seating-map figcaption { margin-bottom: 12px; }
+    .seating-map h2 { margin: 0 0 6px; }
+    .seating-note { margin: 0; color: #ffe5a1; overflow-wrap: anywhere; }
+    .seating-map img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      background: #fff;
     }
   </style>
   <noscript><style>.progressive-image { background-image: none !important; } .progressive-image > img { opacity: 1; }</style></noscript>
@@ -325,6 +340,16 @@
         <li>葷素可以安排坐同一桌，請各校領隊事先告知哪幾桌有素食需求</li>
       </ul>
     </section>
+    <figure class="seating-map" aria-labelledby="seating-title">
+      <figcaption>
+        <h2 id="seating-title">2026選手之夜座位圖</h2>
+        <p class="seating-note">中央在右側14-16排 (82, 83, 84, 88, 89, 90, 94桌，82桌3人，素食在83桌)</p>
+      </figcaption>
+      <img id="seating-image" src="assets/party-seating-2026-thumb.png"
+           data-full-src="assets/party-seating-2026.png" width="4210" height="5955"
+           decoding="async" alt="2026選手之夜會場座位及桌號配置">
+      <noscript><p><a href="assets/party-seating-2026.png">開啟高清座位圖</a></p></noscript>
+    </figure>
     <section class="participants-section" aria-labelledby="participants-title">
       <h2 id="participants-title" class="participants-title">參加人員名單</h2>
       <ol class="participants-list" role="list">
@@ -407,6 +432,23 @@
       image.addEventListener('load', prepareImage, { once: true });
       if (image.complete && image.naturalWidth) prepareImage();
     });
+
+    const seatingImage = document.getElementById('seating-image');
+    function loadFullSeatingImage() {
+      const fullImage = new Image();
+      fullImage.src = seatingImage.dataset.fullSrc;
+      fullImage.decode().then(function () {
+        seatingImage.src = fullImage.src;
+      }).catch(function () {
+        // Keep the thumbnail available when the full image fails to load.
+      });
+    }
+    if (seatingImage.complete) {
+      loadFullSeatingImage();
+    } else {
+      seatingImage.addEventListener('load', loadFullSeatingImage, { once: true });
+      seatingImage.addEventListener('error', loadFullSeatingImage, { once: true });
+    }
   </script>
 </body>
 </html>
